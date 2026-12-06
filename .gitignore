@@ -1,0 +1,15 @@
+# Simulation outputs
+*.vcd
+*.fst
+*.vvp
+*.out
+obj_dir/
+sim_build/
+
+# Synthesis / PnR runs
+runs/
+*.log
+
+# Editors
+.vscode/
+*.swp

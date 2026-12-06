@@ -1,8 +1,8 @@
 module router_fifo(
     input clock, reset, write_enb, read_enb, soft_reset, lfd_state,
-    input [8:0] data_in,
+    input [7:0] data_in,
     output empty, full,
-    output reg [8:0] data_out
+    output reg [7:0] data_out
 );
     
     reg [4:0] write_ptr, read_ptr;
@@ -52,13 +52,13 @@ module router_fifo(
     // Read Operation - FIX: Remove High Impedance
     always @(posedge clock or negedge reset) begin
         if (!reset)
-            data_out <= 9'b0;  // Fix: Use a valid value instead of high impedance
+            data_out <= 8'b0;  // Fix: Use a valid value instead of high impedance
         else if (soft_reset)
-            data_out <= 9'b0;
+            data_out <= 8'b0;
         else if (read_enb && !empty)
-            data_out <= mem[read_ptr[3:0]];
+            data_out <= mem[read_ptr[3:0]][7:0];
         else if (fifo_counter == 0)
-            data_out <= 9'b0;  // Fix: Replace `9'hz` with valid default value
+            data_out <= 8'b0;  // Fix: Replace `9'hz` with valid default value
     end  
 
     // FIFO Counter Logic
